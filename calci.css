@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.calculator {
+  width: 340px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 24px;
+  text-align: right;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  outline: none;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 52px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Operator buttons */
+button:nth-child(4n),
+button:nth-child(1),
+button:nth-child(2) {
+  background: rgba(255, 99, 71, 0.8);
+}
+
+button:nth-child(4n):hover,
+button:nth-child(1):hover,
+button:nth-child(2):hover {
+  background: rgba(255, 99, 71, 1);
+}
+
+/* Equal button */
+button:nth-child(19) {
+  background: #00c6ff;
+  color: #000;
+  font-weight: bold;
+}
+
+button:nth-child(19):hover {
+  background: #00eaff;
+}
+
+/* Scientific buttons */
+button:nth-last-child(-n + 8) {
+  background: rgba(138, 43, 226, 0.8);
+}
+
+button:nth-last-child(-n + 8):hover {
+  background: rgba(138, 43, 226, 1);
+}
+
+/* Mobile friendly */
+@media (max-width: 400px) {
+  .calculator {
+    width: 95%;
+  }
+}
